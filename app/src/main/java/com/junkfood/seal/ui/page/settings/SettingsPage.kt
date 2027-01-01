@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page.settings
 
+import com.junkfood.seal.ui.component.LocalDockPadding
 import androidx.compose.foundation.layout.padding
 import android.annotation.SuppressLint
 import android.content.Context
@@ -126,7 +127,7 @@ fun SettingsPage(onNavigateBack: () -> Unit, onNavigateTo: (String) -> Unit) {
             }
         },
     ) {
-        LazyColumn(modifier = Modifier, contentPadding = it) {
+        LazyColumn(modifier = Modifier.padding(bottom = LocalDockPadding.current), contentPadding = it) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 item {
                     AnimatedVisibility(

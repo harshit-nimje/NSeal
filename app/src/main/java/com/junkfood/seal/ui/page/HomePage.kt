@@ -1,5 +1,9 @@
 package com.junkfood.seal.ui.page
 
+import com.junkfood.seal.util.LinkType
+import com.junkfood.seal.util.LinkResolver
+import androidx.compose.foundation.layout.padding
+import com.junkfood.seal.ui.component.LocalDockPadding
 import com.junkfood.seal.util.makeToast
 import com.junkfood.seal.util.FileUtil
 import com.junkfood.seal.util.DatabaseUtil
@@ -45,6 +49,8 @@ fun HomePage(
     val clipboard = LocalClipboardManager.current
     var input by rememberSaveable { mutableStateOf("") }
     val url = findURLsFromString(input, true).firstOrNull()
+    val type = url?.let(LinkResolver::classify)
+    val usable = type != null && type != LinkType.Protected
     val active =
         downloader.getTaskStateMap().values.count {
             it.downloadState is Task.DownloadState.Running ||
@@ -53,7 +59,7 @@ fun HomePage(
     val context = LocalContext.current
     val history by
         remember { DatabaseUtil.getDownloadHistoryFlow() }.collectAsState(initial = emptyList())
-    val analyse = { url?.let(onAnalyse) ?: Unit }
+    val analyse = { if (usable) url?.let(onAnalyse) }
 
     Box(
         Modifier.fillMaxSize()
@@ -67,9 +73,10 @@ fun HomePage(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 12.dp)
+                .padding(bottom = LocalDockPadding.current)
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("NSEAL", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text("NSEAL", style = MaterialTheme.typography.displaySmall, modifier = Modifier.weight(1f))
                 IconButton(onClick = onMenuOpen) {
                     Icon(Icons.Outlined.Menu, stringResource(R.string.show_navigation_drawer))
                 }
@@ -87,7 +94,8 @@ fun HomePage(
                 singleLine = true,
                 isError = input.isNotBlank() && url == null,
                 supportingText = {
-                    if (input.isNotBlank() && url == null) Text(stringResource(R.string.home_invalid))
+                    if (type != null) Text(type.label)
+                    else if (input.isNotBlank()) Text(stringResource(R.string.home_invalid))
                 },
                 trailingIcon = {
                     if (input.isEmpty()) {
@@ -106,7 +114,7 @@ fun HomePage(
             )
             Button(
                 onClick = { analyse() },
-                enabled = url != null,
+                enabled = usable,
                 shape = RectangleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = colors.tertiary, contentColor = colors.onTertiary),
                 modifier = Modifier.fillMaxWidth().height(56.dp),

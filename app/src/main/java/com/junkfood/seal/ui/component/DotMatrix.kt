@@ -18,10 +18,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /** Dot grid; dots near a touch shift away and turn signal red. Redraws only on touch. */
-fun Modifier.dotMatrix(spacing: Dp = 20.dp, radius: Dp = 1.dp, reach: Dp = 90.dp, active: Boolean = false): Modifier =
+fun Modifier.dotMatrix(spacing: Dp = 18.dp, radius: Dp = 1.05.dp, reach: Dp = 90.dp, active: Boolean = false): Modifier =
     composed {
         var touch by remember { mutableStateOf(Offset.Unspecified) }
-        val base = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+        val base = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.09f)
         val signal = MaterialTheme.colorScheme.tertiary
         // Animation exists only while active, so an idle screen draws nothing new
         val pulse =

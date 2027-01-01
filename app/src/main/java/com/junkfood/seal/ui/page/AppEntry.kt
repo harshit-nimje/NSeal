@@ -1,5 +1,12 @@
 package com.junkfood.seal.ui.page
 
+import com.junkfood.seal.ui.component.LocalDockPadding
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.asPaddingValues
 import com.junkfood.seal.ui.page.downloadv2.DownloadDialogHost
 import com.junkfood.seal.ui.component.NSealBottomBar
 import com.junkfood.seal.ui.component.BottomBarDestinations
@@ -142,15 +149,19 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
             val showBottomBar =
                 windowWidth == WindowWidthSizeClass.Compact &&
                     BottomBarDestinations.any { it.first == currentRoute }
-            Column(Modifier.fillMaxSize()) {
+            val backdrop = rememberGraphicsLayer()
+            val dockPadding =
+                if (showBottomBar)
+                    92.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                else 0.dp
+            Box(Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalDockPadding provides dockPadding) {
             NavHost(
                 modifier =
-                    Modifier.weight(1f)
-                        .then(
-                            if (showBottomBar)
-                                Modifier.consumeWindowInsets(WindowInsets.navigationBars)
-                            else Modifier
-                        ),
+                    Modifier.fillMaxSize().drawWithContent {
+                        backdrop.record { this@drawWithContent.drawContent() }
+                        drawLayer(backdrop)
+                    },
                 navController = navController,
                 startDestination = Route.HOME,
             ) {
@@ -200,8 +211,15 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
                 )
             }
 
+            }
             if (showBottomBar) {
-                NSealBottomBar(currentRoute) { route ->
+                NSealBottomBar(
+                    currentRoute,
+                    backdrop,
+                    Modifier.align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .padding(bottom = 12.dp),
+                ) { route ->
                     if (route != currentRoute) {
                         view.slightHapticFeedback()
                         navController.navigate(route) {

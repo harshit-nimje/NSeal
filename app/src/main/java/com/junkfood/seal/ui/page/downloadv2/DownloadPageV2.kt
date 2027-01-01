@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page.downloadv2
 
+import com.junkfood.seal.ui.component.LocalDockPadding
 import com.junkfood.seal.ui.component.dotMatrix
 import androidx.compose.foundation.background
 import android.content.Intent
@@ -369,7 +370,7 @@ fun DownloadPageImplV2(
                 .statusBarsPadding(),
         containerColor = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        floatingActionButton = { FABs(modifier = Modifier, downloadCallback = downloadCallback) },
+        floatingActionButton = { FABs(modifier = Modifier.padding(bottom = LocalDockPadding.current), downloadCallback = downloadCallback) },
     ) { windowInsetsPadding ->
         val lazyListState = rememberLazyGridState()
         val windowWidthSizeClass = LocalWindowWidthState.current
@@ -449,7 +450,7 @@ fun DownloadPageImplV2(
                     columns = GridCells.Adaptive(240.dp),
                     contentPadding =
                         windowInsetsPadding +
-                            PaddingValues(start = 20.dp, end = 20.dp, bottom = 80.dp),
+                            PaddingValues(start = 20.dp, end = 20.dp, bottom = 80.dp + LocalDockPadding.current),
                     horizontalArrangement = Arrangement.spacedBy(24.dp),
                 ) {
                     if (filteredMap.isNotEmpty()) {

@@ -103,12 +103,12 @@ fun PreviewThemeLight(content: @Composable () -> Unit) {
 private val SignalRed = Color(0xFFE52525)
 
 private fun ColorScheme.nseal(dark: Boolean): ColorScheme {
-    val bg = Color(if (dark) 0xFF111111 else 0xFFF5F5F3)
-    val secondarySurface = Color(if (dark) 0xFF1A1A1A else 0xFFEBEBE8)
-    val elevated = Color(if (dark) 0xFF222222 else 0xFFFFFFFF)
+    val bg = Color(if (dark) 0xFF000000 else 0xFFF5F5F3)
+    val secondarySurface = Color(if (dark) 0xFF0D0D0D else 0xFFEBEBE8)
+    val elevated = Color(if (dark) 0xFF161616 else 0xFFFFFFFF)
     val text = Color(if (dark) 0xFFF5F5F3 else 0xFF111111)
     val muted = Color(if (dark) 0xFF999999 else 0xFF777777)
-    val line = Color(if (dark) 0xFF333333 else 0xFFD8D8D4)
+    val line = Color(if (dark) 0xFF262626 else 0xFFD8D8D4)
     return copy(
         primary = text, onPrimary = bg,
         primaryContainer = elevated, onPrimaryContainer = text,

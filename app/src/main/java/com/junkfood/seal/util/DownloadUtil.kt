@@ -143,6 +143,20 @@ object DownloadUtil {
         taskKey: String? = null,
         preferences: DownloadPreferences = DownloadPreferences.createFromPreferences(),
     ): Result<VideoInfo> {
+        // Single choke point, so shared links get the same checks as pasted ones
+        if (LinkResolver.classify(url) == LinkType.Protected)
+            return Result.failure(Exception(DRM_MESSAGE))
+        return fetchRawInfo(url, playlistIndex, taskKey, preferences).recoverCatching {
+            throw it.readable()
+        }
+    }
+
+    private fun fetchRawInfo(
+        url: String,
+        playlistIndex: Int? = null,
+        taskKey: String? = null,
+        preferences: DownloadPreferences = DownloadPreferences.createFromPreferences(),
+    ): Result<VideoInfo> {
         with(preferences) {
             val request =
                 YoutubeDLRequest(url).apply {

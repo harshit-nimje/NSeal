@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page.videolist
 
+import com.junkfood.seal.ui.component.LocalDockPadding
 import androidx.compose.material3.TextButton
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -450,7 +451,7 @@ fun VideoListPage(viewModel: VideoListViewModel = koinViewModel(), onNavigateBac
                 else -> 1
             }
         val span: (LazyGridItemSpanScope) -> GridItemSpan = { GridItemSpan(cellCount) }
-        LazyColumn(modifier = Modifier, state = lazyListState, contentPadding = innerPadding) {
+        LazyColumn(modifier = Modifier.padding(bottom = LocalDockPadding.current), state = lazyListState, contentPadding = innerPadding) {
             if (fullVideoList.isNotEmpty()) {
                 item {
                     Column {
