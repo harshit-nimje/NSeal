@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page
 
+import com.junkfood.seal.ui.page.downloadv2.DownloadDialogHost
 import com.junkfood.seal.ui.component.NSealBottomBar
 import com.junkfood.seal.ui.component.BottomBarDestinations
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
@@ -79,7 +80,7 @@ import org.koin.androidx.compose.koinViewModel
 private const val TAG = "HomeEntry"
 
 private val TopDestinations =
-    listOf(Route.HOME, Route.TASK_LIST, Route.SETTINGS_PAGE, Route.DOWNLOADS)
+    listOf(Route.HOME, Route.QUEUE, Route.TASK_LIST, Route.SETTINGS_PAGE, Route.DOWNLOADS)
 
 @Composable
 fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
@@ -88,7 +89,6 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
     val context = LocalContext.current
     val view = LocalView.current
     val windowWidth = LocalWindowWidthState.current
-    val sheetState by dialogViewModel.sheetStateFlow.collectAsStateWithLifecycle()
     val cookiesViewModel: CookiesViewModel = koinViewModel()
 
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -101,12 +101,6 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
             if (currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) {
                 popBackStack()
             }
-        }
-    }
-
-    if (sheetState is DownloadDialogViewModel.SheetState.Configure) {
-        if (navController.currentDestination?.route != Route.HOME) {
-            navController.popBackStack(route = Route.HOME, inclusive = false, saveState = true)
         }
     }
 
@@ -161,12 +155,23 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
                 startDestination = Route.HOME,
             ) {
                 animatedComposable(Route.HOME) {
+                    HomePage(
+                        onAnalyse = {
+                            view.slightHapticFeedback()
+                            dialogViewModel.postAction(
+                                DownloadDialogViewModel.Action.ShowSheet(listOf(it))
+                            )
+                        },
+                        onOpenQueue = {
+                            navController.navigate(Route.QUEUE) { launchSingleTop = true }
+                        },
+                        onMenuOpen = { scope.launch { drawerState.open() } },
+                    )
+                }
+                animatedComposable(Route.QUEUE) {
                     DownloadPageV2(
                         dialogViewModel = dialogViewModel,
-                        onMenuOpen = {
-                            view.slightHapticFeedback()
-                            scope.launch { drawerState.open() }
-                        },
+                        onMenuOpen = { scope.launch { drawerState.open() } },
                     )
                 }
                 animatedComposable(Route.DOWNLOADS) { VideoListPage { onNavigateBack() } }
@@ -208,6 +213,7 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
             }
             }
 
+            DownloadDialogHost(dialogViewModel)
             AppUpdater()
             YtdlpUpdater()
         }

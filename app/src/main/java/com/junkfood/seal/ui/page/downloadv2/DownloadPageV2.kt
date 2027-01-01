@@ -251,7 +251,11 @@ fun DownloadPageV2(
             }
         }
     }
+}
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DownloadDialogHost(dialogViewModel: DownloadDialogViewModel) {
     var preferences by remember {
         mutableStateOf(DownloadUtil.DownloadPreferences.createFromPreferences())
     }

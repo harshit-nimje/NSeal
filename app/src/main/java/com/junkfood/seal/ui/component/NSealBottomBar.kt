@@ -22,6 +22,7 @@ import com.junkfood.seal.ui.theme.DotFontFamily
 val BottomBarDestinations =
     listOf(
         Route.HOME to R.string.nav_home,
+        Route.QUEUE to R.string.nav_queue,
         Route.DOWNLOADS to R.string.nav_library,
         Route.SETTINGS_PAGE to R.string.settings,
     )

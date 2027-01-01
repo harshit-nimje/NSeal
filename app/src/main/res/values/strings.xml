@@ -452,4 +452,11 @@
     </plurals>
     <string name="nav_home">Home</string>
     <string name="nav_library">Library</string>
+    <string name="nav_queue">Queue</string>
+    <string name="home_title">Bring anything.</string>
+    <string name="home_subtitle">One link. Every available format.</string>
+    <string name="home_hint">Paste a media link…</string>
+    <string name="home_invalid">No link found in this text</string>
+    <string name="home_analyse">Analyse</string>
+    <string name="home_queue_summary">Queue · %1$d active</string>
 </resources>

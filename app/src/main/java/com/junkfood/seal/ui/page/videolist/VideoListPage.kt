@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page.videolist
 
+import androidx.compose.material3.TextButton
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -289,6 +290,9 @@ fun VideoListPage(viewModel: VideoListViewModel = koinViewModel(), onNavigateBac
                 },
                 navigationIcon = { BackButton { onNavigateBack() } },
                 actions = {
+                    TextButton(onClick = { viewModel.cycleSort() }) {
+                        Text(viewState.sort.name.uppercase())
+                    }
                     Row {
                         if (fullVideoList.isNotEmpty()) {
                             IconToggleButton(

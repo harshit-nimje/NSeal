@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page.settings
 
+import androidx.compose.foundation.layout.padding
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -154,56 +155,7 @@ fun SettingsPage(onNavigateBack: () -> Unit, onNavigateTo: (String) -> Unit) {
                         onNavigateTo(Route.DONATE)
                     }
                 }
-            item {
-                SettingItem(
-                    title = stringResource(id = R.string.general_settings),
-                    description = stringResource(id = R.string.general_settings_desc),
-                    icon = Icons.Rounded.SettingsApplications,
-                ) {
-                    onNavigateTo(Route.GENERAL_DOWNLOAD_PREFERENCES)
-                }
-            }
-            item {
-                SettingItem(
-                    title = stringResource(id = R.string.download_directory),
-                    description = stringResource(id = R.string.download_directory_desc),
-                    icon = Icons.Rounded.Folder,
-                ) {
-                    onNavigateTo(Route.DOWNLOAD_DIRECTORY)
-                }
-            }
-            item {
-                SettingItem(
-                    title = stringResource(id = R.string.format),
-                    description = stringResource(id = R.string.format_settings_desc),
-                    icon =
-                        if (EXTRACT_AUDIO.getBoolean()) Icons.Rounded.AudioFile
-                        else Icons.Rounded.VideoFile,
-                ) {
-                    onNavigateTo(Route.DOWNLOAD_FORMAT)
-                }
-            }
-            item {
-                SettingItem(
-                    title = stringResource(id = R.string.network),
-                    description = stringResource(id = R.string.network_settings_desc),
-                    icon =
-                        if (App.connectivityManager.isActiveNetworkMetered)
-                            Icons.Rounded.SignalCellular4Bar
-                        else Icons.Rounded.SignalWifi4Bar,
-                ) {
-                    onNavigateTo(Route.NETWORK_PREFERENCES)
-                }
-            }
-            item {
-                SettingItem(
-                    title = stringResource(id = R.string.custom_command),
-                    description = stringResource(id = R.string.custom_command_desc),
-                    icon = Icons.Rounded.Terminal,
-                ) {
-                    onNavigateTo(Route.TEMPLATE)
-                }
-            }
+            item { SectionLabel("APPEARANCE") }
             item {
                 SettingItem(
                     title = stringResource(id = R.string.look_and_feel),
@@ -222,6 +174,60 @@ fun SettingsPage(onNavigateBack: () -> Unit, onNavigateTo: (String) -> Unit) {
                     onNavigateTo(Route.INTERACTION)
                 }
             }
+            item { SectionLabel("DOWNLOADS") }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.general_settings),
+                    description = stringResource(id = R.string.general_settings_desc),
+                    icon = Icons.Rounded.SettingsApplications,
+                ) {
+                    onNavigateTo(Route.GENERAL_DOWNLOAD_PREFERENCES)
+                }
+            }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.format),
+                    description = stringResource(id = R.string.format_settings_desc),
+                    icon =
+                        if (EXTRACT_AUDIO.getBoolean()) Icons.Rounded.AudioFile
+                        else Icons.Rounded.VideoFile,
+                ) {
+                    onNavigateTo(Route.DOWNLOAD_FORMAT)
+                }
+            }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.custom_command),
+                    description = stringResource(id = R.string.custom_command_desc),
+                    icon = Icons.Rounded.Terminal,
+                ) {
+                    onNavigateTo(Route.TEMPLATE)
+                }
+            }
+            item { SectionLabel("STORAGE") }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.download_directory),
+                    description = stringResource(id = R.string.download_directory_desc),
+                    icon = Icons.Rounded.Folder,
+                ) {
+                    onNavigateTo(Route.DOWNLOAD_DIRECTORY)
+                }
+            }
+            item { SectionLabel("NETWORK") }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.network),
+                    description = stringResource(id = R.string.network_settings_desc),
+                    icon =
+                        if (App.connectivityManager.isActiveNetworkMetered)
+                            Icons.Rounded.SignalCellular4Bar
+                        else Icons.Rounded.SignalWifi4Bar,
+                ) {
+                    onNavigateTo(Route.NETWORK_PREFERENCES)
+                }
+            }
+            item { SectionLabel("ADVANCED") }
             item {
                 SettingItem(
                     title = stringResource(R.string.trouble_shooting),
@@ -231,6 +237,7 @@ fun SettingsPage(onNavigateBack: () -> Unit, onNavigateTo: (String) -> Unit) {
                     onNavigateTo(Route.TROUBLESHOOTING)
                 }
             }
+            item { SectionLabel("ABOUT") }
             item {
                 SettingItem(
                     title = stringResource(id = R.string.about),
@@ -242,4 +249,14 @@ fun SettingsPage(onNavigateBack: () -> Unit, onNavigateTo: (String) -> Unit) {
             }
         }
     }
+}
+
+@Composable
+private fun SectionLabel(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.tertiary,
+        modifier = Modifier.padding(start = 24.dp, top = 24.dp, bottom = 4.dp),
+    )
 }

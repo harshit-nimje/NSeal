@@ -1,5 +1,6 @@
 package com.junkfood.seal.ui.page.videolist
 
+import kotlinx.coroutines.flow.distinctUntilChanged
 import android.content.Context
 import android.net.Uri
 import androidx.compose.material3.SnackbarHostState
@@ -31,10 +32,23 @@ class VideoListViewModel : ViewModel() {
     private val viewState
         get() = stateFlow.value
 
+    fun cycleSort() =
+        mutableStateFlow.update {
+            it.copy(sort = LibrarySort.entries[(it.sort.ordinal + 1) % LibrarySort.entries.size])
+        }
+
     private val _mediaInfoFlow = DatabaseUtil.getDownloadHistoryFlow()
 
     val videoListFlow: Flow<List<DownloadedVideoInfo>> =
-        _mediaInfoFlow.map { it.reversed().sortedBy { info -> info.filterByType() } }
+        _mediaInfoFlow.combine(stateFlow.map { it.sort }.distinctUntilChanged()) { list, sort ->
+            val sorted =
+                when (sort) {
+                    LibrarySort.Newest -> list.reversed()
+                    LibrarySort.Oldest -> list
+                    LibrarySort.Name -> list.sortedBy { it.videoTitle.lowercase() }
+                }
+            sorted.sortedBy { info -> info.filterByType() }
+        }
 
     val searchedVideoListFlow =
         videoListFlow.combine(stateFlow) { list, state ->
@@ -139,10 +153,17 @@ class VideoListViewModel : ViewModel() {
     }
 
     data class VideoListViewState(
+        val sort: LibrarySort = LibrarySort.Newest,
         val activeFilterIndex: Int = -1,
         val videoFilter: Boolean = false,
         val audioFilter: Boolean = false,
         val isSearching: Boolean = false,
         val searchText: String = "",
     )
+}
+
+enum class LibrarySort {
+    Newest,
+    Oldest,
+    Name,
 }

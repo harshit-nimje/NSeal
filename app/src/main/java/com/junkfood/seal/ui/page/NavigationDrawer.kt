@@ -186,6 +186,16 @@ fun NavigationDrawerSheetContent(
                 selected = currentRoute == Route.HOME,
             )
             NavigationDrawerItem(
+                label = { Text(stringResource(R.string.nav_queue)) },
+                icon = { Icon(Icons.Outlined.Download, null) },
+                onClick = {
+                    scope
+                        .launch { onDismissRequest() }
+                        .invokeOnCompletion { onNavigateToRoute(Route.QUEUE) }
+                },
+                selected = currentRoute == Route.QUEUE,
+            )
+            NavigationDrawerItem(
                 label = { Text(stringResource(R.string.downloads_history)) },
                 icon = { Icon(Icons.Outlined.Subscriptions, null) },
                 onClick = {
@@ -359,6 +369,12 @@ fun NavigationRailContent(
             onClick = { onNavigateToRoute(Route.HOME) },
         )
 
+        NavigationRailItemVariant(
+            icon = { Icon(Icons.Outlined.Download, stringResource(R.string.nav_queue)) },
+            modifier = Modifier,
+            selected = currentTopDestination == Route.QUEUE,
+            onClick = { onNavigateToRoute(Route.QUEUE) },
+        )
         NavigationRailItemVariant(
             icon = {
                 Icon(
