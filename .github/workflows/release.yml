@@ -40,7 +40,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS || secrets.ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          : "${KEY_ALIAS:=nseal}" "${KEYSTORE_PASSWORD:=nseal}" "${KEY_PASSWORD:=$KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:=nseal}" "${KEYSTORE_PASSWORD:=nseal123}" "${KEY_PASSWORD:=$KEYSTORE_PASSWORD}"
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
           else
