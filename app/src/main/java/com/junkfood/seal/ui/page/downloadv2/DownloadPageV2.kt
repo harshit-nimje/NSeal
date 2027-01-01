@@ -1,5 +1,7 @@
 package com.junkfood.seal.ui.page.downloadv2
 
+import com.junkfood.seal.ui.component.dotMatrix
+import androidx.compose.foundation.background
 import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.animation.core.AnimationState
@@ -349,8 +351,20 @@ fun DownloadPageImplV2(
     }
 
     Scaffold(
-        modifier = modifier.fillMaxSize().statusBarsPadding(),
-        containerColor = MaterialTheme.colorScheme.surface,
+        modifier =
+            modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface)
+                .dotMatrix(
+                    active =
+                        taskDownloadStateMap.values.any {
+                            it.downloadState is Task.DownloadState.Running ||
+                                it.downloadState is Task.DownloadState.FetchingInfo
+                        }
+                )
+                .statusBarsPadding(),
+        containerColor = Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         floatingActionButton = { FABs(modifier = Modifier, downloadCallback = downloadCallback) },
     ) { windowInsetsPadding ->
         val lazyListState = rememberLazyGridState()

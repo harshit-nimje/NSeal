@@ -1,5 +1,12 @@
 package com.junkfood.seal.ui.page
 
+import com.junkfood.seal.ui.component.NSealBottomBar
+import com.junkfood.seal.ui.component.BottomBarDestinations
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.Column
 import android.webkit.CookieManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -138,8 +145,18 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
                 )
             },
         ) {
+            val showBottomBar =
+                windowWidth == WindowWidthSizeClass.Compact &&
+                    BottomBarDestinations.any { it.first == currentRoute }
+            Column(Modifier.fillMaxSize()) {
             NavHost(
-                modifier = Modifier.align(Alignment.Center),
+                modifier =
+                    Modifier.weight(1f)
+                        .then(
+                            if (showBottomBar)
+                                Modifier.consumeWindowInsets(WindowInsets.navigationBars)
+                            else Modifier
+                        ),
                 navController = navController,
                 startDestination = Route.HOME,
             ) {
@@ -176,6 +193,19 @@ fun AppEntry(dialogViewModel: DownloadDialogViewModel) {
                     },
                     cookiesViewModel = cookiesViewModel,
                 )
+            }
+
+            if (showBottomBar) {
+                NSealBottomBar(currentRoute) { route ->
+                    if (route != currentRoute) {
+                        view.slightHapticFeedback()
+                        navController.navigate(route) {
+                            launchSingleTop = true
+                            popUpTo(route = Route.HOME)
+                        }
+                    }
+                }
+            }
             }
 
             AppUpdater()

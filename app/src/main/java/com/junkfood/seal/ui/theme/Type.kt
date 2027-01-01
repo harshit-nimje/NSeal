@@ -2,11 +2,19 @@
 
 package com.junkfood.seal.ui.theme
 
+import com.junkfood.seal.R
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextDirection
+
+/** Dot-matrix face: headings and short labels only, it is illegible as body text. */
+val DotFontFamily = FontFamily(Font(R.font.nothing_dot))
+
+private fun TextStyle.dot(): TextStyle = copy(fontFamily = DotFontFamily).applyTextDirection()
 
 val Typography =
     Typography().run {
@@ -14,15 +22,15 @@ val Typography =
             bodyLarge = bodyLarge.applyLinebreak().applyTextDirection(),
             bodyMedium = bodyMedium.applyLinebreak().applyTextDirection(),
             bodySmall = bodySmall.applyLinebreak().applyTextDirection(),
-            titleLarge = titleLarge.applyTextDirection(),
-            titleMedium = titleMedium.applyTextDirection(),
+            titleLarge = titleLarge.dot(),
+            titleMedium = titleMedium.dot(),
             titleSmall = titleSmall.applyTextDirection(),
-            headlineSmall = headlineSmall.applyTextDirection(),
-            headlineMedium = headlineMedium.applyTextDirection(),
-            headlineLarge = headlineLarge.applyTextDirection(),
-            displaySmall = displaySmall.applyTextDirection(),
-            displayMedium = displayMedium.applyTextDirection(),
-            displayLarge = displayLarge.applyTextDirection(),
+            headlineSmall = headlineSmall.dot(),
+            headlineMedium = headlineMedium.dot(),
+            headlineLarge = headlineLarge.dot(),
+            displaySmall = displaySmall.dot(),
+            displayMedium = displayMedium.dot(),
+            displayLarge = displayLarge.dot(),
             labelLarge = labelLarge.applyTextDirection(),
             labelMedium = labelMedium.applyTextDirection(),
             labelSmall = labelSmall.applyTextDirection(),

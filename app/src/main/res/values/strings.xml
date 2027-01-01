@@ -450,4 +450,6 @@
         <item quantity="one">%d audio</item>
         <item quantity="other">%d audios</item>
     </plurals>
+    <string name="nav_home">Home</string>
+    <string name="nav_library">Library</string>
 </resources>

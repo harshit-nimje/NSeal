@@ -3,6 +3,7 @@ package com.junkfood.seal.ui.theme
 import android.os.Build
 import android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -58,7 +59,7 @@ fun SealTheme(
     }
 
     val colorScheme =
-        dynamicColorScheme(!darkTheme).run {
+        dynamicColorScheme(!darkTheme).nseal(darkTheme).run {
             if (isHighContrastModeEnabled && darkTheme)
                 copy(
                     surface = Color.Black,
@@ -97,4 +98,31 @@ fun SealTheme(
 @Deprecated("Use SealTheme instead", replaceWith = ReplaceWith("SealTheme(content)"))
 fun PreviewThemeLight(content: @Composable () -> Unit) {
     SealTheme(darkTheme = false, content = content)
+}
+
+private val SignalRed = Color(0xFFE52525)
+
+private fun ColorScheme.nseal(dark: Boolean): ColorScheme {
+    val bg = Color(if (dark) 0xFF111111 else 0xFFF5F5F3)
+    val secondarySurface = Color(if (dark) 0xFF1A1A1A else 0xFFEBEBE8)
+    val elevated = Color(if (dark) 0xFF222222 else 0xFFFFFFFF)
+    val text = Color(if (dark) 0xFFF5F5F3 else 0xFF111111)
+    val muted = Color(if (dark) 0xFF999999 else 0xFF777777)
+    val line = Color(if (dark) 0xFF333333 else 0xFFD8D8D4)
+    return copy(
+        primary = text, onPrimary = bg,
+        primaryContainer = elevated, onPrimaryContainer = text,
+        secondary = text, onSecondary = bg,
+        secondaryContainer = line, onSecondaryContainer = text,
+        tertiary = SignalRed, onTertiary = Color.White,
+        tertiaryContainer = secondarySurface, onTertiaryContainer = text,
+        error = SignalRed, onError = Color.White,
+        background = bg, onBackground = text,
+        surface = bg, onSurface = text,
+        surfaceVariant = secondarySurface, onSurfaceVariant = muted,
+        surfaceContainerLowest = elevated, surfaceContainerLow = secondarySurface,
+        surfaceContainer = secondarySurface, surfaceContainerHigh = elevated,
+        surfaceContainerHighest = elevated,
+        outline = muted, outlineVariant = line,
+    )
 }
