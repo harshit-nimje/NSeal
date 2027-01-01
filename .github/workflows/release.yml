@@ -74,5 +74,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/*.apk --title "NSeal v${VERSION}" --generate-notes \
-            || gh release upload "${GITHUB_REF_NAME}" dist/*.apk --clobber
+          for i in 1 2 3; do
+            gh release create "${GITHUB_REF_NAME}" dist/*.apk --title "NSeal v${VERSION}" --notes "NSeal ${VERSION}" && exit 0
+            sleep 15
+          done
+          gh release upload "${GITHUB_REF_NAME}" dist/*.apk --clobber
